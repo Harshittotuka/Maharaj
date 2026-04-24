@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About — Acharya Vidyasagar Maharaj Ji</title>
+  <meta name="description" content="Biography, teachings, philosophy and life journey of Acharya Shri Vidyasagar Ji Maharaj — a luminous soul of modern Jainism." />
+  <meta name="theme-color" content="#c8781f" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23c8781f'/%3E%3Ctext x='50' y='70' text-anchor='middle' font-size='62' fill='white' font-family='serif'%3Eॐ%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body lang="en">
+
+<div data-include="header"></div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-i18n="about.eyebrow">Biography</span>
+      <h2 data-i18n="about.title">Acharya Shri Vidyasagar Ji Maharaj</h2>
+      <p data-i18n="about.subtitle">A luminous soul, a walking scripture of non-attachment and scholarship.</p>
+      <div class="divider-om" aria-hidden="true"><span class="om-mark">ॐ</span></div>
+    </div>
+
+    <div class="about-intro reveal">
+      <div class="about-photo">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1609953508593-c4d09a4debe0?auto=format&fit=crop&w=900&q=70" alt="Acharya Vidyasagar Ji Maharaj" />
+      </div>
+      <div>
+        <p data-i18n="about.intro.p1">Acharya Shri Vidyasagar Ji Maharaj was one of the most revered Digambar Jain monks of the modern era.</p>
+        <p data-i18n="about.intro.p2">Born as Vidyadhar on 10 October 1946 in Sadalga, Karnataka.</p>
+        <p data-i18n="about.intro.p3">His silent pad-vihar inspired millions to walk the path of Ahimsa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-i18n="about.principles.title">Principles</span>
+      <h2 data-i18n="about.principles.title">Guiding Principles</h2>
+    </div>
+    <div class="principles">
+      <article class="principle reveal"><div class="principle-num">I</div><h3 data-i18n="about.p1.t">Ahimsa</h3><p data-i18n="about.p1.d">Non-violence.</p></article>
+      <article class="principle reveal"><div class="principle-num">II</div><h3 data-i18n="about.p2.t">Aparigraha</h3><p data-i18n="about.p2.d">Non-possession.</p></article>
+      <article class="principle reveal"><div class="principle-num">III</div><h3 data-i18n="about.p3.t">Satya</h3><p data-i18n="about.p3.d">Truthful speech.</p></article>
+      <article class="principle reveal"><div class="principle-num">IV</div><h3 data-i18n="about.p4.t">Tap</h3><p data-i18n="about.p4.d">Austerity.</p></article>
+      <article class="principle reveal"><div class="principle-num">V</div><h3 data-i18n="about.p5.t">Svadhyaya</h3><p data-i18n="about.p5.d">Self-study.</p></article>
+      <article class="principle reveal"><div class="principle-num">VI</div><h3 data-i18n="about.p6.t">Karuna</h3><p data-i18n="about.p6.d">Compassion.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-i18n="about.journey.title">Journey</span>
+      <h2 data-i18n="about.journey.title">Life Journey</h2>
+      <p data-i18n="about.journey.subtitle">Milestones of an awakened soul.</p>
+    </div>
+    <div class="life-journey" id="lifeJourney"></div>
+  </div>
+</section>
+
+<div data-include="footer"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+function renderJourney() {
+  const host = document.getElementById('lifeJourney');
+  host.innerHTML = SAMPLE.lifeJourney.map((j) => `
+    <div class="lj-item reveal">
+      <div class="lj-year">${j.year}</div>
+      <div>
+        <h4>${pick(j.t)}</h4>
+        <p>${pick(j.d)}</p>
+      </div>
+    </div>
+  `).join('');
+  host.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+}
+renderJourney();
+document.addEventListener('lang:changed', renderJourney);
+</script>
+
+</body>
+</html>

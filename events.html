@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Events — Acharya Vidyasagar Maharaj Ji</title>
+  <meta name="description" content="Past, present and upcoming sacred events, yatras and pravachans of Acharya Vidyasagar Maharaj Ji." />
+  <meta name="theme-color" content="#c8781f" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23c8781f'/%3E%3Ctext x='50' y='70' text-anchor='middle' font-size='62' fill='white' font-family='serif'%3Eॐ%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body lang="en">
+
+<div data-include="header"></div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-i18n="events.eyebrow">Events & Yatra</span>
+      <h2 data-i18n="events.title">Sacred Gatherings</h2>
+      <p data-i18n="events.subtitle">Filter events by year or location.</p>
+      <div class="divider-om" aria-hidden="true"><span class="om-mark">ॐ</span></div>
+    </div>
+
+    <div class="filter-bar reveal">
+      <button class="filter-chip active" data-filter="all" data-i18n="events.filter.all">All Events</button>
+      <button class="filter-chip" data-filter="upcoming" data-i18n="events.filter.upcoming">Upcoming</button>
+      <button class="filter-chip" data-filter="past" data-i18n="events.filter.past">Past</button>
+      <select class="filter-chip" id="yearFilter" style="padding:8px 20px;"></select>
+      <select class="filter-chip" id="locFilter" style="padding:8px 20px;"></select>
+    </div>
+
+    <div class="events-grid" id="eventsGrid"></div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-i18n="loc.timeline.title">Timeline</span>
+      <h2>Timeline</h2>
+    </div>
+    <div class="timeline" id="eventsTimeline"></div>
+  </div>
+</section>
+
+<div data-include="footer"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+
+let statusFilter = 'all';
+let yearFilter = 'all';
+let locFilter = 'all';
+
+function getEvents() { return Store.read('events', SAMPLE.events); }
+
+function formatDate(iso, lang) {
+  return new Date(iso).toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN',
+    { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function populateFilters() {
+  const events = getEvents();
+  const years = [...new Set(events.map((e) => new Date(e.date).getFullYear()))].sort((a, b) => b - a);
+  const locs = [...new Set(events.map((e) => pick(e.location)))].sort();
+
+  $('#yearFilter').innerHTML = `<option value="all">${I18N_STATE.lang === 'hi' ? 'सभी वर्ष' : 'All Years'}</option>` +
+    years.map((y) => `<option value="${y}">${y}</option>`).join('');
+  $('#locFilter').innerHTML = `<option value="all">${I18N_STATE.lang === 'hi' ? 'सभी स्थान' : 'All Locations'}</option>` +
+    locs.map((l) => `<option value="${l}">${l}</option>`).join('');
+
+  $('#yearFilter').value = yearFilter;
+  $('#locFilter').value = locFilter;
+}
+
+function filterEvents() {
+  return getEvents().filter((e) => {
+    if (statusFilter !== 'all' && e.status !== statusFilter) return false;
+    if (yearFilter !== 'all' && new Date(e.date).getFullYear() !== +yearFilter) return false;
+    if (locFilter !== 'all' && pick(e.location) !== locFilter) return false;
+    return true;
+  });
+}
+
+function renderEvents() {
+  const list = filterEvents().slice().sort((a, b) => new Date(b.date) - new Date(a.date));
+  if (!list.length) {
+    $('#eventsGrid').innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:40px;color:var(--ink-mute);">—</p>`;
+    return;
+  }
+  $('#eventsGrid').innerHTML = list.map((e, i) => `
+    <article class="event-card reveal" style="transition-delay:${i * 50}ms">
+      <div class="event-date">
+        <strong>${formatDate(e.date, I18N_STATE.lang)}</strong>
+        <span class="event-status ${e.status}">${t('events.status.' + e.status)}</span>
+      </div>
+      <div class="event-body">
+        <h3>${pick(e.title)}</h3>
+        <p>${pick(e.desc)}</p>
+        <div class="event-meta">
+          <span>◎ ${pick(e.location)}</span>
+        </div>
+      </div>
+    </article>
+  `).join('');
+  $$('#eventsGrid .reveal').forEach((el) => el.classList.add('in'));
+}
+
+function renderEventsTimeline() {
+  const events = getEvents().slice().sort((a, b) => new Date(a.date) - new Date(b.date));
+  $('#eventsTimeline').innerHTML = events.map((e) => `
+    <div class="tl-item ${e.status === 'live' ? 'active' : ''}">
+      <div class="tl-card">
+        <span class="tl-year">${formatDate(e.date, I18N_STATE.lang)}</span>
+        <h4>${pick(e.title)}</h4>
+        <p>${pick(e.location)} · ${t('events.status.' + e.status)}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderAll() {
+  populateFilters();
+  renderEvents();
+  renderEventsTimeline();
+}
+
+$$('.filter-chip[data-filter]').forEach((btn) =>
+  btn.addEventListener('click', () => {
+    $$('.filter-chip[data-filter]').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    statusFilter = btn.dataset.filter;
+    renderEvents();
+  })
+);
+$('#yearFilter').addEventListener('change', (e) => { yearFilter = e.target.value; renderEvents(); });
+$('#locFilter').addEventListener('change', (e) => { locFilter = e.target.value; renderEvents(); });
+
+renderAll();
+document.addEventListener('lang:changed', renderAll);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Live Location — Acharya Vidyasagar Maharaj Ji</title>
+  <meta name="description" content="Follow the live yatra of Acharya Vidyasagar Ji Maharaj in real time — current, upcoming and past locations on an interactive map." />
+  <meta name="theme-color" content="#c8781f" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23c8781f'/%3E%3Ctext x='50' y='70' text-anchor='middle' font-size='62' fill='white' font-family='serif'%3Eॐ%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body lang="en">
+
+<div data-include="header"></div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-i18n="loc.eyebrow">Vihar Yatra</span>
+      <h2 data-i18n="loc.title">Current Presence</h2>
+      <p data-i18n="loc.subtitle">Follow Maharaj Ji's sacred journey in real time.</p>
+      <div class="divider-om" aria-hidden="true"><span class="om-mark">ॐ</span></div>
+    </div>
+
+    <div class="loc-grid reveal">
+      <div class="map-frame">
+        <div class="live-pill">
+          <span class="live-dot"></span>
+          <span data-i18n="loc.live">Live</span>
+        </div>
+        <iframe id="mapFrame" src="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+      <aside>
+        <div id="locCards"></div>
+        <p style="font-size:.8rem;color:var(--ink-mute);margin-top:10px;" data-i18n="loc.connection.note">
+          Live data streams from the on-ground team via Firebase.
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-i18n="loc.timeline.title">Yatra Timeline</span>
+      <h2 data-i18n="loc.timeline.title">Yatra Timeline</h2>
+      <p data-i18n="loc.timeline.subtitle">A chronological record of sacred visits.</p>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<div data-include="footer"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+
+function getLocations() {
+  return Store.read('locations', SAMPLE.locations);
+}
+
+function updateMap(lat, lng, label) {
+  // Uses the free Google Maps embed URL (no API key required)
+  const q = encodeURIComponent(`${label} @${lat},${lng}`);
+  const url = `https://www.google.com/maps?q=${lat},${lng}&hl=en&z=8&output=embed`;
+  $('#mapFrame').src = url;
+}
+
+function formatDate(iso, lang) {
+  const d = new Date(iso);
+  return d.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN', {
+    dateStyle: 'medium',
+    timeStyle: 'short'
+  });
+}
+
+function renderCards() {
+  const locs = getLocations();
+  const current = locs.find((l) => l.status === 'current');
+  const next = locs.find((l) => l.status === 'next');
+  const past = locs.filter((l) => l.status === 'past').slice(0, 2);
+
+  const list = [];
+  if (current) list.push({ l: current, cls: 'current', tag: t('loc.current') });
+  if (next) list.push({ l: next, cls: '', tag: t('loc.next') });
+  past.forEach((l) => list.push({ l, cls: '', tag: t('loc.previous') }));
+
+  $('#locCards').innerHTML = list.map(({ l, cls, tag }) => `
+    <article class="loc-card ${cls}">
+      <div class="loc-tag">${tag}</div>
+      <h3>${pick(l.name)}</h3>
+      <p>${pick(l.city)}</p>
+      <div class="loc-meta">
+        <span>${t('loc.stay')}: ${l.stay} ${t('loc.days')}</span>
+        <span>${t('loc.updated')}: ${formatDate(l.updated, I18N_STATE.lang)}</span>
+      </div>
+      ${l.notes ? `<p style="margin-top:10px;font-size:.88rem;">${pick(l.notes)}</p>` : ''}
+    </article>
+  `).join('');
+
+  if (current) updateMap(current.lat, current.lng, pick(current.name));
+  else if (locs[0]) updateMap(locs[0].lat, locs[0].lng, pick(locs[0].name));
+}
+
+function renderTimeline() {
+  const locs = getLocations().slice().sort((a, b) => new Date(b.updated) - new Date(a.updated));
+  $('#timeline').innerHTML = locs.map((l) => `
+    <div class="tl-item ${l.status === 'current' ? 'active' : ''}">
+      <div class="tl-card">
+        <span class="tl-year">${formatDate(l.updated, I18N_STATE.lang)}</span>
+        <h4>${pick(l.name)}</h4>
+        <p>${pick(l.city)} · ${l.stay} ${t('loc.days')}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderAll() {
+  renderCards();
+  renderTimeline();
+}
+
+renderAll();
+document.addEventListener('lang:changed', renderAll);
+
+// subscribe to live updates (Firebase or sample fallback)
+subscribeLiveLocation((data) => {
+  if (!data) return;
+  const locs = getLocations();
+  const idx = locs.findIndex((l) => l.status === 'current');
+  if (idx >= 0) {
+    locs[idx] = { ...locs[idx], ...data, status: 'current' };
+    Store.write('locations', locs);
+    renderAll();
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gallery — Acharya Vidyasagar Maharaj Ji</title>
+  <meta name="description" content="Sacred photos, videos, events and pravachans of Acharya Vidyasagar Ji Maharaj — a living digital archive synced from Google Drive." />
+  <meta name="theme-color" content="#c8781f" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23c8781f'/%3E%3Ctext x='50' y='70' text-anchor='middle' font-size='62' fill='white' font-family='serif'%3Eॐ%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body lang="en">
+
+<div data-include="header"></div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-i18n="gallery.eyebrow">Media Archive</span>
+      <h2 data-i18n="gallery.title">Sacred Memories</h2>
+      <p data-i18n="gallery.subtitle">A living archive of Maharaj Ji's divine presence.</p>
+      <div class="divider-om" aria-hidden="true"><span class="om-mark">ॐ</span></div>
+    </div>
+
+    <!-- Album view -->
+    <div id="albumsView">
+      <div class="filter-bar reveal">
+        <button class="filter-chip active" data-filter="all" data-i18n="gallery.filter.all">All</button>
+        <button class="filter-chip" data-filter="photos" data-i18n="gallery.filter.photos">Photos</button>
+        <button class="filter-chip" data-filter="videos" data-i18n="gallery.filter.videos">Videos</button>
+        <button class="filter-chip" data-filter="events" data-i18n="gallery.filter.events">Events</button>
+        <button class="filter-chip" data-filter="pravachans" data-i18n="gallery.filter.pravachans">Pravachans</button>
+      </div>
+
+      <div class="album-grid" id="albumGrid"></div>
+
+      <p class="text-center mt-lg" style="color:var(--ink-mute);font-size:.85rem;" data-i18n="gallery.source">
+        Media synced from Google Drive
+      </p>
+    </div>
+
+    <!-- Single album view -->
+    <div class="album-view" id="albumView">
+      <button class="album-back" data-action="album-back">
+        <span aria-hidden="true">←</span>
+        <span data-i18n="gallery.back">Back to Albums</span>
+      </button>
+      <h2 id="albumTitle"></h2>
+      <p id="albumMeta" style="color:var(--ink-mute);margin-bottom:28px;"></p>
+      <div class="media-grid" id="mediaGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" data-action="lb-close" aria-label="Close">✕</button>
+  <button class="lightbox-nav lightbox-prev" data-action="lb-prev" aria-label="Previous">‹</button>
+  <button class="lightbox-nav lightbox-next" data-action="lb-next" aria-label="Next">›</button>
+  <div class="lightbox-content" id="lightboxContent"></div>
+  <div class="lightbox-caption" id="lightboxCaption" hidden></div>
+</div>
+
+<div data-include="footer"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+/* ===== Gallery logic ===== */
+let ALBUMS = [];
+let currentFilter = 'all';
+let currentAlbum = null;
+let currentIndex = 0;
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+async function initGallery() {
+  ALBUMS = await loadAllAlbums();
+  renderAlbums();
+}
+
+function renderAlbums() {
+  const grid = $('#albumGrid');
+  const list = currentFilter === 'all' ? ALBUMS : ALBUMS.filter((a) => a.category === currentFilter);
+  if (!list.length) {
+    grid.innerHTML = `<p class="text-center" style="color:var(--ink-mute);grid-column:1/-1;padding:40px;" data-i18n="gallery.empty">No albums found.</p>`;
+    applyI18n(grid);
+    return;
+  }
+  grid.innerHTML = list.map((a, i) => `
+    <article class="album reveal" data-album="${a.id}" style="transition-delay:${i * 40}ms">
+      <div class="album-cover" style="background-image:url('${a.cover}')"></div>
+      <div class="album-meta">
+        <div class="album-cat">${t('gallery.filter.' + a.category)}</div>
+        <h3>${pick(a.title)}</h3>
+        <div class="album-count">${a.items.length} ${t('gallery.items')}</div>
+      </div>
+    </article>
+  `).join('');
+  $$('#albumGrid .reveal').forEach((el) => el.classList.add('in'));
+  $$('#albumGrid .album').forEach((el) =>
+    el.addEventListener('click', () => openAlbum(el.dataset.album))
+  );
+}
+
+function openAlbum(id) {
+  const a = ALBUMS.find((x) => x.id === id);
+  if (!a) return;
+  currentAlbum = a;
+  $('#albumTitle').textContent = pick(a.title);
+  $('#albumMeta').textContent = `${a.items.length} ${t('gallery.items')} · ${t('gallery.filter.' + a.category)}`;
+  const grid = $('#mediaGrid');
+  grid.innerHTML = a.items.map((m, i) => {
+    if (typeof m === 'string') {
+      return `<div class="media-item" data-idx="${i}"><img loading="lazy" src="${m}" alt="media ${i + 1}"></div>`;
+    }
+    return `<div class="media-item" data-idx="${i}">
+      <img loading="lazy" src="${m.poster || ''}" alt="video ${i + 1}">
+      <div class="play-icon" aria-hidden="true">▶</div>
+    </div>`;
+  }).join('');
+  grid.querySelectorAll('.media-item').forEach((el) =>
+    el.addEventListener('click', () => openLightbox(+el.dataset.idx))
+  );
+
+  $('#albumsView').style.display = 'none';
+  $('#albumView').classList.add('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function closeAlbum() {
+  currentAlbum = null;
+  $('#albumView').classList.remove('open');
+  $('#albumsView').style.display = 'block';
+}
+
+function openLightbox(idx) {
+  if (!currentAlbum) return;
+  currentIndex = idx;
+  renderLightbox();
+  const lb = $('#lightbox');
+  lb.classList.add('open');
+  lb.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  const lb = $('#lightbox');
+  lb.classList.remove('open');
+  lb.setAttribute('aria-hidden', 'true');
+  $('#lightboxContent').innerHTML = '';
+  document.body.style.overflow = '';
+}
+
+function nav(dir) {
+  if (!currentAlbum) return;
+  const len = currentAlbum.items.length;
+  currentIndex = (currentIndex + dir + len) % len;
+  renderLightbox();
+}
+
+function renderLightbox() {
+  const item = currentAlbum.items[currentIndex];
+  const host = $('#lightboxContent');
+  if (typeof item === 'string') {
+    host.innerHTML = `<img class="lightbox-img" src="${item}" alt="">`;
+  } else if (item.type === 'video') {
+    host.innerHTML = `<iframe class="lightbox-video" width="900" height="506" src="${item.src}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="max-width:90vw;max-height:80vh;border-radius:var(--radius);"></iframe>`;
+  }
+  const caption = $('#lightboxCaption');
+  caption.textContent = `${currentIndex + 1} / ${currentAlbum.items.length}`;
+  caption.hidden = false;
+}
+
+/* listeners */
+document.addEventListener('click', (e) => {
+  const action = e.target.closest('[data-action]')?.dataset.action;
+  if (action === 'album-back') closeAlbum();
+  if (action === 'lb-close') closeLightbox();
+  if (action === 'lb-prev') nav(-1);
+  if (action === 'lb-next') nav(1);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (!$('#lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') nav(-1);
+  if (e.key === 'ArrowRight') nav(1);
+});
+
+$$('.filter-chip').forEach((btn) =>
+  btn.addEventListener('click', () => {
+    $$('.filter-chip').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    renderAlbums();
+  })
+);
+
+document.addEventListener('lang:changed', () => {
+  renderAlbums();
+  if (currentAlbum) {
+    $('#albumTitle').textContent = pick(currentAlbum.title);
+    $('#albumMeta').textContent =
+      `${currentAlbum.items.length} ${t('gallery.items')} · ${t('gallery.filter.' + currentAlbum.category)}`;
+  }
+});
+
+initGallery();
+</script>
+
+</body>
+</html>

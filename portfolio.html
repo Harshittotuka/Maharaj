@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — Acharya Vidyasagar Maharaj Ji</title>
+  <meta name="description" content="Achievements, literary contributions, pravachans and social impact of Acharya Vidyasagar Ji Maharaj." />
+  <meta name="theme-color" content="#c8781f" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23c8781f'/%3E%3Ctext x='50' y='70' text-anchor='middle' font-size='62' fill='white' font-family='serif'%3Eॐ%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body lang="en">
+
+<div data-include="header"></div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-i18n="portfolio.eyebrow">Contributions</span>
+      <h2 data-i18n="portfolio.title">Legacy & Impact</h2>
+      <p data-i18n="portfolio.subtitle">Glimpses of Maharaj Ji's literary, spiritual and social contributions.</p>
+      <div class="divider-om" aria-hidden="true"><span class="om-mark">ॐ</span></div>
+    </div>
+
+    <div class="portfolio-grid" id="portfolioStats"></div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-i18n="portfolio.books.title">Works</span>
+      <h2 data-i18n="portfolio.books.title">Notable Works</h2>
+      <p data-i18n="portfolio.books.subtitle">A selection of published writings, translations and commentaries.</p>
+    </div>
+
+    <div class="books-list" id="booksList"></div>
+  </div>
+</section>
+
+<div data-include="footer"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+function renderStats() {
+  const host = document.getElementById('portfolioStats');
+  host.innerHTML = SAMPLE.portfolioStats.map((s, i) => `
+    <article class="port-card reveal" style="transition-delay:${i * 60}ms">
+      <div class="port-icon">${s.icon}</div>
+      <div class="port-stat">${s.num}</div>
+      <div class="port-label">${pick(s.label)}</div>
+    </article>
+  `).join('');
+  host.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+}
+
+function renderBooks() {
+  const host = document.getElementById('booksList');
+  host.innerHTML = SAMPLE.books.map((b) => {
+    const title = I18N_STATE.lang === 'hi' ? b.hi : b.en;
+    const initial = title.trim()[0];
+    const meta = pick(b.meta);
+    return `<div class="book">
+      <div class="book-thumb">${initial}</div>
+      <div class="book-info">
+        <h4>${title}</h4>
+        <p>${meta}</p>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+renderStats();
+renderBooks();
+document.addEventListener('lang:changed', () => { renderStats(); renderBooks(); });
+</script>
+
+</body>
+</html>

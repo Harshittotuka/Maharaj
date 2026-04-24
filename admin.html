@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — Acharya Vidyasagar Maharaj Ji</title>
+  <meta name="description" content="Simple admin console for managing locations, events and content." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#c8781f" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23c8781f'/%3E%3Ctext x='50' y='70' text-anchor='middle' font-size='62' fill='white' font-family='serif'%3Eॐ%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body lang="en">
+
+<div data-include="header"></div>
+
+<section class="section" style="padding-top:40px;">
+  <div class="container">
+    <div class="section-head reveal" style="text-align:left;margin-bottom:24px;">
+      <h2 data-i18n="admin.title">Admin Console</h2>
+      <p data-i18n="admin.subtitle">Manage locations, events and content.</p>
+    </div>
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <h4 data-i18n="admin.title">Admin</h4>
+        <button class="active" data-tab="locations" data-i18n="admin.tab.locations">Locations</button>
+        <button data-tab="events" data-i18n="admin.tab.events">Events</button>
+        <button data-tab="content" data-i18n="admin.tab.content">Content</button>
+      </aside>
+
+      <div>
+        <!-- Locations panel -->
+        <div class="admin-panel" id="panel-locations">
+          <h2 data-i18n="admin.tab.locations">Locations</h2>
+          <p class="helper" data-i18n="loc.connection.note">Live data streams via Firebase.</p>
+
+          <form id="locForm">
+            <input type="hidden" name="id" />
+            <div class="form-row">
+              <div class="field">
+                <label data-i18n="admin.loc.name">Name</label>
+                <input name="name_en" required placeholder="Name in English" />
+              </div>
+              <div class="field">
+                <label>नाम (हिन्दी)</label>
+                <input name="name_hi" placeholder="Name in Hindi" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label data-i18n="admin.loc.city">City</label>
+                <input name="city_en" placeholder="City / State" />
+              </div>
+              <div class="field">
+                <label>नगर (हिन्दी)</label>
+                <input name="city_hi" placeholder="नगर / प्रदेश" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label data-i18n="admin.loc.lat">Latitude</label><input name="lat" type="number" step="0.0001" /></div>
+              <div class="field"><label data-i18n="admin.loc.lng">Longitude</label><input name="lng" type="number" step="0.0001" /></div>
+              <div class="field"><label data-i18n="admin.loc.stay">Stay Days</label><input name="stay" type="number" min="0" /></div>
+              <div class="field">
+                <label data-i18n="admin.loc.status">Status</label>
+                <select name="status">
+                  <option value="current" data-i18n="admin.loc.status.current">Current</option>
+                  <option value="next" data-i18n="admin.loc.status.next">Next</option>
+                  <option value="past" data-i18n="admin.loc.status.past">Past</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label data-i18n="admin.loc.notes">Notes</label>
+              <textarea name="notes_en" placeholder="Notes in English"></textarea>
+            </div>
+            <div class="field">
+              <label>टिप्पणी (हिन्दी)</label>
+              <textarea name="notes_hi" placeholder="Notes in Hindi"></textarea>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:14px;">
+              <button class="btn btn-primary" type="submit"><span data-i18n="admin.save">Save</span></button>
+              <button class="btn btn-ghost" type="button" data-action="reset-loc"><span data-i18n="admin.cancel">Cancel</span></button>
+            </div>
+            <p id="locMsg" style="color:var(--ok);font-size:.85rem;margin-top:10px;" hidden></p>
+          </form>
+
+          <div class="admin-list" id="locList"></div>
+        </div>
+
+        <!-- Events panel -->
+        <div class="admin-panel" id="panel-events" hidden>
+          <h2 data-i18n="admin.tab.events">Events</h2>
+          <p class="helper" data-i18n="events.subtitle">Manage upcoming and past events.</p>
+
+          <form id="evtForm">
+            <input type="hidden" name="id" />
+            <div class="form-row">
+              <div class="field"><label data-i18n="admin.evt.title">Title</label><input name="title_en" required placeholder="Title in English" /></div>
+              <div class="field"><label>शीर्षक (हिन्दी)</label><input name="title_hi" placeholder="Title in Hindi" /></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label data-i18n="admin.evt.date">Date</label><input name="date" type="date" required /></div>
+              <div class="field">
+                <label data-i18n="admin.evt.status">Status</label>
+                <select name="status">
+                  <option value="upcoming" data-i18n="events.status.upcoming">Upcoming</option>
+                  <option value="live" data-i18n="events.status.live">Live</option>
+                  <option value="past" data-i18n="events.status.past">Past</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label data-i18n="admin.evt.location">Location</label><input name="location_en" /></div>
+              <div class="field"><label>स्थान (हिन्दी)</label><input name="location_hi" /></div>
+            </div>
+            <div class="field"><label data-i18n="admin.evt.desc">Description</label><textarea name="desc_en"></textarea></div>
+            <div class="field"><label>विवरण (हिन्दी)</label><textarea name="desc_hi"></textarea></div>
+            <div style="display:flex;gap:10px;margin-top:14px;">
+              <button class="btn btn-primary" type="submit"><span data-i18n="admin.save">Save</span></button>
+              <button class="btn btn-ghost" type="button" data-action="reset-evt"><span data-i18n="admin.cancel">Cancel</span></button>
+            </div>
+            <p id="evtMsg" style="color:var(--ok);font-size:.85rem;margin-top:10px;" hidden></p>
+          </form>
+
+          <div class="admin-list" id="evtList"></div>
+        </div>
+
+        <!-- Content panel -->
+        <div class="admin-panel" id="panel-content" hidden>
+          <h2 data-i18n="admin.tab.content">Content</h2>
+          <p class="helper">Add page-specific text snippets (stored locally).</p>
+
+          <form id="contForm">
+            <input type="hidden" name="id" />
+            <div class="form-row">
+              <div class="field">
+                <label data-i18n="admin.content.page">Page</label>
+                <select name="page">
+                  <option>home</option><option>about</option><option>portfolio</option>
+                  <option>events</option><option>location</option><option>gallery</option>
+                </select>
+              </div>
+              <div class="field"><label data-i18n="admin.content.section">Section Key</label><input name="key" required placeholder="e.g. home.updates.title" /></div>
+            </div>
+            <div class="field"><label data-i18n="admin.content.value">Content (EN)</label><textarea name="value_en"></textarea></div>
+            <div class="field"><label>सामग्री (हिन्दी)</label><textarea name="value_hi"></textarea></div>
+            <div style="display:flex;gap:10px;margin-top:14px;">
+              <button class="btn btn-primary" type="submit"><span data-i18n="admin.save">Save</span></button>
+              <button class="btn btn-ghost" type="button" data-action="reset-cont"><span data-i18n="admin.cancel">Cancel</span></button>
+            </div>
+            <p id="contMsg" style="color:var(--ok);font-size:.85rem;margin-top:10px;" hidden></p>
+          </form>
+          <div class="admin-list" id="contList"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div data-include="footer"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+
+/* Tab switching */
+$$('.admin-sidebar button').forEach((b) =>
+  b.addEventListener('click', () => {
+    $$('.admin-sidebar button').forEach((x) => x.classList.remove('active'));
+    b.classList.add('active');
+    const tab = b.dataset.tab;
+    $('#panel-locations').hidden = tab !== 'locations';
+    $('#panel-events').hidden = tab !== 'events';
+    $('#panel-content').hidden = tab !== 'content';
+  })
+);
+
+function flash(id) {
+  const el = $(id);
+  el.textContent = t('admin.saved');
+  el.hidden = false;
+  setTimeout(() => (el.hidden = true), 2000);
+}
+
+function uid() { return 'id-' + Math.random().toString(36).slice(2, 9); }
+
+/* -------- LOCATIONS -------- */
+function renderLocList() {
+  const list = Store.read('locations', SAMPLE.locations);
+  $('#locList').innerHTML = list.length ? list.map((l) => `
+    <div class="admin-item">
+      <div class="admin-item-info">
+        <h4>${pick(l.name)} <span style="color:var(--ink-mute);font-size:.8rem;font-weight:400;">(${l.status})</span></h4>
+        <p>${pick(l.city)} · ${l.lat}, ${l.lng} · ${l.stay} ${t('loc.days')}</p>
+      </div>
+      <div class="admin-item-actions">
+        <button class="link-btn" data-edit-loc="${l.id}">${t('admin.edit')}</button>
+        <button class="link-btn danger" data-del-loc="${l.id}">${t('admin.delete')}</button>
+      </div>
+    </div>`).join('')
+    : `<p style="color:var(--ink-mute);padding:14px 0;">${t('admin.empty')}</p>`;
+
+  $$('[data-edit-loc]').forEach((b) =>
+    b.addEventListener('click', () => loadLoc(b.dataset.editLoc))
+  );
+  $$('[data-del-loc]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const list = Store.read('locations', []);
+      Store.write('locations', list.filter((x) => x.id !== b.dataset.delLoc));
+      renderLocList();
+    })
+  );
+}
+
+function loadLoc(id) {
+  const list = Store.read('locations', []);
+  const l = list.find((x) => x.id === id); if (!l) return;
+  const f = $('#locForm');
+  f.id.value = l.id;
+  f.name_en.value = l.name.en || ''; f.name_hi.value = l.name.hi || '';
+  f.city_en.value = l.city.en || ''; f.city_hi.value = l.city.hi || '';
+  f.lat.value = l.lat; f.lng.value = l.lng;
+  f.stay.value = l.stay; f.status.value = l.status;
+  f.notes_en.value = l.notes?.en || ''; f.notes_hi.value = l.notes?.hi || '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+$('#locForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const data = {
+    id: f.id.value || uid(),
+    name: { en: f.name_en.value, hi: f.name_hi.value || f.name_en.value },
+    city: { en: f.city_en.value, hi: f.city_hi.value || f.city_en.value },
+    lat: parseFloat(f.lat.value) || 0,
+    lng: parseFloat(f.lng.value) || 0,
+    stay: parseInt(f.stay.value || 0, 10),
+    status: f.status.value,
+    updated: new Date().toISOString(),
+    notes: { en: f.notes_en.value, hi: f.notes_hi.value || f.notes_en.value }
+  };
+  const list = Store.read('locations', []);
+  const idx = list.findIndex((x) => x.id === data.id);
+  if (idx >= 0) list[idx] = data; else list.push(data);
+  Store.write('locations', list);
+  f.reset(); f.id.value = '';
+  flash('#locMsg');
+  renderLocList();
+});
+$('[data-action="reset-loc"]').addEventListener('click', () => { $('#locForm').reset(); $('#locForm').id.value = ''; });
+
+/* -------- EVENTS -------- */
+function renderEvtList() {
+  const list = Store.read('events', SAMPLE.events);
+  $('#evtList').innerHTML = list.length ? list.map((e) => `
+    <div class="admin-item">
+      <div class="admin-item-info">
+        <h4>${pick(e.title)} <span style="color:var(--ink-mute);font-size:.8rem;font-weight:400;">(${e.status})</span></h4>
+        <p>${e.date} · ${pick(e.location)}</p>
+      </div>
+      <div class="admin-item-actions">
+        <button class="link-btn" data-edit-evt="${e.id}">${t('admin.edit')}</button>
+        <button class="link-btn danger" data-del-evt="${e.id}">${t('admin.delete')}</button>
+      </div>
+    </div>`).join('')
+    : `<p style="color:var(--ink-mute);padding:14px 0;">${t('admin.empty')}</p>`;
+
+  $$('[data-edit-evt]').forEach((b) =>
+    b.addEventListener('click', () => loadEvt(b.dataset.editEvt))
+  );
+  $$('[data-del-evt]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const list = Store.read('events', []);
+      Store.write('events', list.filter((x) => x.id !== b.dataset.delEvt));
+      renderEvtList();
+    })
+  );
+}
+
+function loadEvt(id) {
+  const list = Store.read('events', []);
+  const e = list.find((x) => x.id === id); if (!e) return;
+  const f = $('#evtForm');
+  f.id.value = e.id;
+  f.title_en.value = e.title.en || ''; f.title_hi.value = e.title.hi || '';
+  f.date.value = e.date;
+  f.status.value = e.status;
+  f.location_en.value = e.location.en || ''; f.location_hi.value = e.location.hi || '';
+  f.desc_en.value = e.desc.en || ''; f.desc_hi.value = e.desc.hi || '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+$('#evtForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const data = {
+    id: f.id.value || uid(),
+    title: { en: f.title_en.value, hi: f.title_hi.value || f.title_en.value },
+    date: f.date.value,
+    status: f.status.value,
+    location: { en: f.location_en.value, hi: f.location_hi.value || f.location_en.value },
+    desc: { en: f.desc_en.value, hi: f.desc_hi.value || f.desc_en.value }
+  };
+  const list = Store.read('events', []);
+  const idx = list.findIndex((x) => x.id === data.id);
+  if (idx >= 0) list[idx] = data; else list.push(data);
+  Store.write('events', list);
+  f.reset(); f.id.value = '';
+  flash('#evtMsg');
+  renderEvtList();
+});
+$('[data-action="reset-evt"]').addEventListener('click', () => { $('#evtForm').reset(); $('#evtForm').id.value = ''; });
+
+/* -------- CONTENT -------- */
+function renderContList() {
+  const list = Store.read('content', []);
+  $('#contList').innerHTML = list.length ? list.map((c) => `
+    <div class="admin-item">
+      <div class="admin-item-info">
+        <h4>${c.page} / ${c.key}</h4>
+        <p>${pick(c.value).slice(0, 120)}</p>
+      </div>
+      <div class="admin-item-actions">
+        <button class="link-btn" data-edit-cont="${c.id}">${t('admin.edit')}</button>
+        <button class="link-btn danger" data-del-cont="${c.id}">${t('admin.delete')}</button>
+      </div>
+    </div>`).join('')
+    : `<p style="color:var(--ink-mute);padding:14px 0;">${t('admin.empty')}</p>`;
+
+  $$('[data-edit-cont]').forEach((b) =>
+    b.addEventListener('click', () => loadCont(b.dataset.editCont))
+  );
+  $$('[data-del-cont]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const list = Store.read('content', []);
+      Store.write('content', list.filter((x) => x.id !== b.dataset.delCont));
+      renderContList();
+    })
+  );
+}
+
+function loadCont(id) {
+  const list = Store.read('content', []);
+  const c = list.find((x) => x.id === id); if (!c) return;
+  const f = $('#contForm');
+  f.id.value = c.id;
+  f.page.value = c.page; f.key.value = c.key;
+  f.value_en.value = c.value.en || ''; f.value_hi.value = c.value.hi || '';
+}
+
+$('#contForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const data = {
+    id: f.id.value || uid(),
+    page: f.page.value, key: f.key.value,
+    value: { en: f.value_en.value, hi: f.value_hi.value || f.value_en.value }
+  };
+  const list = Store.read('content', []);
+  const idx = list.findIndex((x) => x.id === data.id);
+  if (idx >= 0) list[idx] = data; else list.push(data);
+  Store.write('content', list);
+  f.reset(); f.id.value = '';
+  flash('#contMsg');
+  renderContList();
+});
+$('[data-action="reset-cont"]').addEventListener('click', () => { $('#contForm').reset(); $('#contForm').id.value = ''; });
+
+function renderAll() { renderLocList(); renderEvtList(); renderContList(); }
+renderAll();
+document.addEventListener('lang:changed', renderAll);
+</script>
+
+</body>
+</html>
