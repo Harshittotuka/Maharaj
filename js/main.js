@@ -1,28 +1,8 @@
 /* ==========================================================
-   Global site logic: nav, theme, reveal, shared partials
+   Global site logic: simple nav, language, shared partials
    ========================================================== */
 
 (function () {
-  // Theme toggle with persistence
-  const savedTheme = localStorage.getItem('vs-theme');
-  if (savedTheme === 'dark') {
-    document.documentElement.setAttribute('data-theme', 'dark');
-  }
-
-  function setupThemeToggle() {
-    const btn = document.querySelector('[data-action="toggle-theme"]');
-    if (!btn) return;
-    btn.addEventListener('click', () => {
-      const cur = document.documentElement.getAttribute('data-theme');
-      const next = cur === 'dark' ? null : 'dark';
-      if (next) document.documentElement.setAttribute('data-theme', next);
-      else document.documentElement.removeAttribute('data-theme');
-      localStorage.setItem('vs-theme', next || 'light');
-      btn.textContent = next === 'dark' ? '☀' : '☾';
-    });
-    btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀' : '☾';
-  }
-
   function setupLangToggle() {
     const btn = document.querySelector('[data-action="toggle-lang"]');
     if (!btn) return;
@@ -56,23 +36,7 @@
   }
 
   function setupReveal() {
-    const els = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) {
-      els.forEach((el) => el.classList.add('in'));
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('in');
-            io.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    els.forEach((el) => io.observe(el));
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
   }
 
   function setupLazyImg() {
@@ -117,7 +81,6 @@
           <button class="icon-btn lang-switch" data-action="toggle-lang" aria-label="Change language">
             <span class="lang-current">EN</span>
           </button>
-          <button class="icon-btn" data-action="toggle-theme" aria-label="Toggle theme">☾</button>
           <button class="icon-btn menu-toggle" data-action="toggle-menu" aria-label="Open menu">☰</button>
         </div>
       </div>
@@ -158,7 +121,7 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <span data-i18n="footer.copy">© 2026 A devotional archive.</span>
+          <span data-i18n="footer.copy">© 2026 A devotional archive. Designed for clear reading.</span>
           <span class="om-mark" aria-hidden="true">ॐ <span data-i18n="footer.ahimsa">Live Ahimsa.</span></span>
         </div>
       </div>
@@ -183,7 +146,6 @@
 
   function boot() {
     injectShared();
-    setupThemeToggle();
     setupLangToggle();
     setupMobileMenu();
     setupFooterLangLinks();

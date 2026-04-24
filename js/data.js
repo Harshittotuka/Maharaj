@@ -7,6 +7,7 @@
 
 // ---------- CONFIG ----------
 const CONFIG = {
+  USE_DUMMY_MEDIA: true,
   // Replace with real Google API key and folder IDs per category.
   GDRIVE: {
     apiKey: '', // e.g. 'AIzaSy...'
@@ -181,74 +182,67 @@ const SAMPLE = {
     {
       id: 'a1', category: 'photos',
       title: { en: 'Sacred Darshan', hi: 'पावन दर्शन' },
-      cover: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=900&q=60',
+      cover: 'assets/placeholders/photo-1.svg',
       items: [
-        'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1400&q=70',
-        'https://images.unsplash.com/photo-1609953508593-c4d09a4debe0?auto=format&fit=crop&w=1400&q=70',
-        'https://images.unsplash.com/photo-1575517111839-3a3843ee7f5d?auto=format&fit=crop&w=1400&q=70',
-        'https://images.unsplash.com/photo-1524492514790-85fc6c90d2e1?auto=format&fit=crop&w=1400&q=70',
-        'https://images.unsplash.com/photo-1604423043083-3a6e58e7c08a?auto=format&fit=crop&w=1400&q=70',
-        'https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=format&fit=crop&w=1400&q=70'
+        'assets/placeholders/photo-1.svg',
+        'assets/placeholders/photo-2.svg',
+        'assets/placeholders/photo-3.svg',
+        'assets/placeholders/photo-1.svg',
       ]
     },
     {
       id: 'a2', category: 'photos',
       title: { en: 'Vihar Moments', hi: 'विहार के क्षण' },
-      cover: 'https://images.unsplash.com/photo-1609920658906-8223bd289001?auto=format&fit=crop&w=900&q=60',
+      cover: 'assets/placeholders/photo-2.svg',
       items: [
-        'https://images.unsplash.com/photo-1609920658906-8223bd289001?auto=format&fit=crop&w=1400&q=70',
-        'https://images.unsplash.com/photo-1544716278-e513176f20b5?auto=format&fit=crop&w=1400&q=70',
-        'https://images.unsplash.com/photo-1547036967-23d11aacaee0?auto=format&fit=crop&w=1400&q=70',
-        'https://images.unsplash.com/photo-1578321709573-9eef6a6c0fd8?auto=format&fit=crop&w=1400&q=70'
+        'assets/placeholders/photo-2.svg',
+        'assets/placeholders/photo-3.svg',
+        'assets/placeholders/photo-1.svg',
       ]
     },
     {
       id: 'a3', category: 'videos',
       title: { en: 'Pravachan Highlights', hi: 'प्रवचन के मुख्य अंश' },
-      cover: 'https://images.unsplash.com/photo-1588680215558-d7343e06ba95?auto=format&fit=crop&w=900&q=60',
+      cover: 'assets/placeholders/video-1.svg',
       items: [
-        { type: 'video', poster: 'https://images.unsplash.com/photo-1588680215558-d7343e06ba95?auto=format&fit=crop&w=1400&q=70', src: 'https://www.youtube.com/embed/iik25wqIuFo' },
-        { type: 'video', poster: 'https://images.unsplash.com/photo-1601034913836-a1f43e143d2a?auto=format&fit=crop&w=1400&q=70', src: 'https://www.youtube.com/embed/0E00Zuayv9Q' }
+        'assets/placeholders/video-1.svg',
+        'assets/placeholders/photo-2.svg',
       ]
     },
     {
       id: 'a4', category: 'events',
       title: { en: 'Mahavir Jayanti 2026', hi: 'महावीर जयंती 2026' },
-      cover: 'https://images.unsplash.com/photo-1601300419185-dfa78c39a7ef?auto=format&fit=crop&w=900&q=60',
+      cover: 'assets/placeholders/event-1.svg',
       items: [
-        'https://images.unsplash.com/photo-1601300419185-dfa78c39a7ef?auto=format&fit=crop&w=1400&q=70',
-        'https://images.unsplash.com/photo-1604881988758-f76ad2f7aac1?auto=format&fit=crop&w=1400&q=70',
-        'https://images.unsplash.com/photo-1577720643272-265f09367456?auto=format&fit=crop&w=1400&q=70'
+        'assets/placeholders/event-1.svg',
+        'assets/placeholders/photo-1.svg',
       ]
     },
     {
       id: 'a5', category: 'events',
       title: { en: 'Panchkalyanak Pratishtha', hi: 'पंचकल्याणक प्रतिष्ठा' },
-      cover: 'https://images.unsplash.com/photo-1569163139394-de4798d9c2c3?auto=format&fit=crop&w=900&q=60',
+      cover: 'assets/placeholders/event-1.svg',
       items: [
-        'https://images.unsplash.com/photo-1569163139394-de4798d9c2c3?auto=format&fit=crop&w=1400&q=70',
-        'https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=1400&q=70',
-        'https://images.unsplash.com/photo-1580536765307-a068e09af3f0?auto=format&fit=crop&w=1400&q=70',
-        'https://images.unsplash.com/photo-1601564921647-b446839a013f?auto=format&fit=crop&w=1400&q=70'
+        'assets/placeholders/event-1.svg',
+        'assets/placeholders/photo-3.svg',
       ]
     },
     {
       id: 'a6', category: 'pravachans',
       title: { en: 'Moksha Marg Series', hi: 'मोक्ष मार्ग श्रृंखला' },
-      cover: 'https://images.unsplash.com/photo-1515091943-9d5c0ad475af?auto=format&fit=crop&w=900&q=60',
+      cover: 'assets/placeholders/pravachan-1.svg',
       items: [
-        { type: 'video', poster: 'https://images.unsplash.com/photo-1515091943-9d5c0ad475af?auto=format&fit=crop&w=1400&q=70', src: 'https://www.youtube.com/embed/hY7m5jjJ9mM' },
-        'https://images.unsplash.com/photo-1604881988758-f76ad2f7aac1?auto=format&fit=crop&w=1400&q=70'
+        'assets/placeholders/pravachan-1.svg',
+        'assets/placeholders/photo-2.svg',
       ]
     },
     {
       id: 'a7', category: 'pravachans',
       title: { en: 'Samayasara Chintan', hi: 'समयसार चिंतन' },
-      cover: 'https://images.unsplash.com/photo-1519817914152-22d216bb9170?auto=format&fit=crop&w=900&q=60',
+      cover: 'assets/placeholders/pravachan-1.svg',
       items: [
-        'https://images.unsplash.com/photo-1519817914152-22d216bb9170?auto=format&fit=crop&w=1400&q=70',
-        'https://images.unsplash.com/photo-1544032527-042957c6f7ce?auto=format&fit=crop&w=1400&q=70',
-        'https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=1400&q=70'
+        'assets/placeholders/pravachan-1.svg',
+        'assets/placeholders/photo-1.svg',
       ]
     }
   ],
@@ -290,6 +284,48 @@ const SAMPLE = {
     { num: '75,000+ km', label: { en: 'Pad Vihar', hi: 'पाद विहार' }, icon: '☙' }
   ]
 };
+
+const DUMMY_MEDIA = {
+  photos: [
+    'assets/placeholders/photo-1.svg',
+    'assets/placeholders/photo-2.svg',
+    'assets/placeholders/photo-3.svg',
+  ],
+  videos: [
+    'assets/placeholders/video-1.svg',
+    'assets/placeholders/photo-2.svg',
+  ],
+  events: [
+    'assets/placeholders/event-1.svg',
+    'assets/placeholders/photo-1.svg',
+  ],
+  pravachans: [
+    'assets/placeholders/pravachan-1.svg',
+    'assets/placeholders/photo-3.svg',
+  ],
+};
+
+function pickDummyAsset(category, index) {
+  const pool = DUMMY_MEDIA[category] || DUMMY_MEDIA.photos;
+  return pool[index % pool.length];
+}
+
+function applyDummyMedia() {
+  if (!CONFIG.USE_DUMMY_MEDIA) return;
+  SAMPLE.albums = SAMPLE.albums.map((album, albumIndex) => {
+    const items = album.items.map((item, idx) => {
+      if (typeof item === 'string') return pickDummyAsset(album.category, idx);
+      return pickDummyAsset(album.category, idx);
+    });
+    return {
+      ...album,
+      cover: pickDummyAsset(album.category, albumIndex),
+      items,
+    };
+  });
+}
+
+applyDummyMedia();
 
 // ---------- Google Drive API wrapper ----------
 // Folder convention:
@@ -338,6 +374,9 @@ async function fetchDriveAlbums(category) {
 }
 
 async function loadAllAlbums() {
+  if (CONFIG.USE_DUMMY_MEDIA) {
+    return SAMPLE.albums;
+  }
   const cats = ['photos', 'videos', 'events', 'pravachans'];
   const out = [];
   for (const c of cats) {

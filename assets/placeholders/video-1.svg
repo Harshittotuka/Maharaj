@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Video placeholder">
+  <rect width="1200" height="800" fill="#fff6e8"/>
+  <rect x="170" y="130" width="860" height="540" rx="44" fill="#f0d8ae" stroke="#a95f00" stroke-width="10"/>
+  <polygon points="540,320 540,480 700,400" fill="#a95f00"/>
+  <text x="600" y="730" text-anchor="middle" font-family="Georgia, serif" font-size="52" fill="#8a4d00">Video Placeholder</text>
+</svg>

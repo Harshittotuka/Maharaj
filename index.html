@@ -38,98 +38,138 @@
 </head>
 <body lang="en">
 
+<a href="#mainContent" class="skip-link">Skip to main content</a>
+
 <div data-include="header"></div>
 
-<!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="container hero-grid">
-    <div class="reveal">
-      <span class="hero-eyebrow" data-i18n="home.eyebrow">A Digital Spiritual Space</span>
-      <h1 data-i18n="home.title" data-i18n-html>
-        In the presence of <span class="accent">boundless serenity</span>
-      </h1>
-      <p class="hero-quote" data-i18n="home.quote">
-        "The soul's true nature is realized only when the fire of penance is kindled within."
-      </p>
-      <div class="hero-cta">
-        <a href="about.html" class="btn btn-primary">
-          <span data-i18n="home.cta.journey">Explore His Journey</span>
-          <span aria-hidden="true">→</span>
+<main id="mainContent">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <span class="hero-eyebrow">Welcome</span>
+        <h1>Acharya Vidyasagar Maharaj Ji</h1>
+        <p class="hero-quote" data-i18n="home.quote">
+          "The soul's true nature is realized only when the fire of penance is kindled within."
+        </p>
+        <p>
+          This website is designed in a simple reading style so elders can easily find location, events,
+          gallery, life journey, and important updates directly from this main page.
+        </p>
+        <div class="hero-cta">
+          <a href="about.html" class="btn btn-primary">Read Life Journey</a>
+          <a href="location.html" class="btn btn-ghost"><span class="live-dot" aria-hidden="true"></span>Open Live Location</a>
+        </div>
+
+        <div class="notice-board">
+          <h3>Important Notice Board</h3>
+          <ul>
+            <li>Daily prayer and pravachan updates are listed below.</li>
+            <li>Current location and upcoming destination are shown in the "At A Glance" section.</li>
+            <li>Use the top menu or quick directory for direct page access.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <span class="badge">Digambar Jain Acharya</span>
+        <img class="hero-portrait"
+          src="assets/placeholders/portrait.svg"
+          alt="Portrait representing Acharya Vidyasagar Maharaj Ji" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Quick Directory</span>
+        <h2>Everything From One Place</h2>
+        <p>Open any section directly without searching.</p>
+      </div>
+
+      <div class="quick-links">
+        <a href="gallery.html" class="qlink reveal">
+          <div class="qlink-icon">1</div>
+          <h3>Sacred Gallery</h3>
+          <p>Photos, videos, events media, pravachans</p>
         </a>
-        <a href="location.html" class="btn btn-ghost">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span data-i18n="home.cta.live">Live Location</span>
+        <a href="location.html" class="qlink reveal">
+          <div class="qlink-icon">2</div>
+          <h3>Live Location</h3>
+          <p>Current place, next stop, and yatra timeline</p>
+        </a>
+        <a href="events.html" class="qlink reveal">
+          <div class="qlink-icon">3</div>
+          <h3>Events</h3>
+          <p>Upcoming, live, and past events</p>
+        </a>
+        <a href="about.html" class="qlink reveal">
+          <div class="qlink-icon">4</div>
+          <h3>About & Teachings</h3>
+          <p>Biography, principles, life milestones</p>
         </a>
       </div>
     </div>
+  </section>
 
-    <div class="hero-visual reveal">
-      <span class="badge" data-i18n="home.badge">Digambar Jain Acharya</span>
-      <img class="hero-portrait"
-        src="https://images.unsplash.com/photo-1609953508593-c4d09a4debe0?auto=format&fit=crop&w=1400&q=70"
-        alt="Portrait representing Acharya Vidyasagar Maharaj Ji" />
-      <svg class="hero-lotus" viewBox="0 0 200 200" aria-hidden="true">
-        <g fill="none" stroke="#c8781f" stroke-width="1.2" opacity="0.8">
-          <circle cx="100" cy="100" r="40"/>
-          <ellipse cx="100" cy="60" rx="14" ry="34"/>
-          <ellipse cx="100" cy="140" rx="14" ry="34"/>
-          <ellipse cx="60" cy="100" rx="34" ry="14"/>
-          <ellipse cx="140" cy="100" rx="34" ry="14"/>
-          <ellipse cx="72" cy="72" rx="14" ry="32" transform="rotate(-45 72 72)"/>
-          <ellipse cx="128" cy="72" rx="14" ry="32" transform="rotate(45 128 72)"/>
-          <ellipse cx="72" cy="128" rx="14" ry="32" transform="rotate(45 72 128)"/>
-          <ellipse cx="128" cy="128" rx="14" ry="32" transform="rotate(-45 128 128)"/>
-        </g>
-      </svg>
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Media Preview</span>
+        <h2>Recent Sacred Moments</h2>
+      </div>
+      <div class="album-grid" id="homeMediaPreview"></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ================= QUICK LINKS ================= -->
-<section class="section section-soft">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="section-eyebrow" data-i18n="home.quick.eyebrow">Explore</span>
-      <h2 data-i18n="home.quick.title">Paths of Devotion</h2>
-      <div class="divider-om" aria-hidden="true"><span class="om-mark">ॐ</span></div>
-    </div>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">At A Glance</span>
+        <h2>Today: Location and Events</h2>
+      </div>
 
-    <div class="quick-links">
-      <a href="gallery.html" class="qlink reveal">
-        <div class="qlink-icon">❖</div>
-        <h3 data-i18n="home.quick.gallery.t">Sacred Moments</h3>
-        <p data-i18n="home.quick.gallery.d">Photos, videos & pravachans</p>
-      </a>
-      <a href="location.html" class="qlink reveal">
-        <div class="qlink-icon">◎</div>
-        <h3 data-i18n="home.quick.location.t">Current Presence</h3>
-        <p data-i18n="home.quick.location.d">Live yatra tracking</p>
-      </a>
-      <a href="events.html" class="qlink reveal">
-        <div class="qlink-icon">✦</div>
-        <h3 data-i18n="home.quick.events.t">Timeline & Events</h3>
-        <p data-i18n="home.quick.events.d">Past, present and upcoming</p>
-      </a>
-      <a href="about.html" class="qlink reveal">
-        <div class="qlink-icon">☸</div>
-        <h3 data-i18n="home.quick.about.t">Life & Teachings</h3>
-        <p data-i18n="home.quick.about.d">Biography & philosophy</p>
-      </a>
+      <div class="home-glance">
+        <article class="glance-box" id="homeCurrentLocation"></article>
+        <article class="glance-box">
+          <h3>Upcoming Events</h3>
+          <ul class="list-plain" id="homeEventsList"></ul>
+        </article>
+        <article class="glance-box">
+          <h3>Top Links</h3>
+          <ul class="list-plain">
+            <li><a href="location.html">Open Live Yatra Map</a></li>
+            <li><a href="events.html">View Full Events Timeline</a></li>
+            <li><a href="gallery.html">View Media Albums</a></li>
+            <li><a href="portfolio.html">See Legacy & Works</a></li>
+            <li><a href="about.html">Read Full Biography</a></li>
+          </ul>
+        </article>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ================= UPDATES ================= -->
-<section class="section">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="section-eyebrow" data-i18n="home.updates.eyebrow">Latest Updates</span>
-      <h2 data-i18n="home.updates.title">Recent reflections & highlights</h2>
-      <p data-i18n="home.updates.subtitle">Stay connected with Maharaj Ji's journey.</p>
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Latest Updates</span>
+        <h2>Recent Highlights</h2>
+      </div>
+      <div class="highlight-grid" id="highlightGrid"></div>
     </div>
-    <div class="highlight-grid" id="highlightGrid"></div>
-  </div>
-</section>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Contribution Snapshot</span>
+        <h2>Legacy At A Glance</h2>
+      </div>
+      <div class="portfolio-grid" id="homeStats"></div>
+    </div>
+  </section>
+
+</main>
 
 <div data-include="footer"></div>
 
@@ -137,21 +177,81 @@
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
 <script>
-  function renderHighlights() {
+  function renderHomeHighlights() {
     const grid = document.getElementById('highlightGrid');
     if (!grid) return;
-    grid.innerHTML = SAMPLE.highlights.map((h, i) => `
-      <article class="highlight-card reveal" style="transition-delay:${i * 60}ms">
+    grid.innerHTML = SAMPLE.highlights.map((h) => `
+      <article class="highlight-card reveal">
         <div class="highlight-date">${pick(h.date)}</div>
         <h3>${pick(h.title)}</h3>
         <p>${pick(h.text)}</p>
       </article>
     `).join('');
-    // re-observe new reveal nodes
-    document.querySelectorAll('#highlightGrid .reveal').forEach((el) => el.classList.add('in'));
   }
-  renderHighlights();
-  document.addEventListener('lang:changed', renderHighlights);
+
+  function renderHomeGlance() {
+    const currentBox = document.getElementById('homeCurrentLocation');
+    const eventsList = document.getElementById('homeEventsList');
+    if (!currentBox || !eventsList) return;
+
+    const locations = Store.read('locations', SAMPLE.locations);
+    const current = locations.find((l) => l.status === 'current') || locations[0];
+
+    currentBox.innerHTML = `
+      <h3>Current Location</h3>
+      <p><strong>${current ? pick(current.name) : '-'}</strong></p>
+      <p>${current ? pick(current.city) : '-'}</p>
+      <p>Stay: ${current ? current.stay : '-'} days</p>
+      <p><a href="location.html">Open full map and timeline</a></p>
+    `;
+
+    const events = Store.read('events', SAMPLE.events)
+      .filter((e) => e.status === 'upcoming' || e.status === 'live')
+      .sort((a, b) => new Date(a.date) - new Date(b.date))
+      .slice(0, 5);
+
+    eventsList.innerHTML = events.length
+      ? events.map((e) => `<li><strong>${pick(e.title)}</strong><br>${pick(e.location)} | ${e.date}</li>`).join('')
+      : '<li>No upcoming event entries.</li>';
+  }
+
+  function renderHomeStats() {
+    const host = document.getElementById('homeStats');
+    if (!host) return;
+    host.innerHTML = SAMPLE.portfolioStats.map((s) => `
+      <article class="port-card reveal">
+        <div class="port-icon">${s.icon}</div>
+        <div class="port-stat">${s.num}</div>
+        <div class="port-label">${pick(s.label)}</div>
+      </article>
+    `).join('');
+  }
+
+  function renderHomeMediaPreview() {
+    const host = document.getElementById('homeMediaPreview');
+    if (!host) return;
+    const items = SAMPLE.albums.slice(0, 6);
+    host.innerHTML = items.map((a) => `
+      <a href="gallery.html" class="album" aria-label="Open gallery album ${pick(a.title)}">
+        <div class="album-cover" style="background-image:url('${a.cover}')"></div>
+        <div class="album-meta">
+          <div class="album-cat">${t('gallery.filter.' + a.category)}</div>
+          <h3>${pick(a.title)}</h3>
+          <div class="album-count">${a.items.length} ${t('gallery.items')}</div>
+        </div>
+      </a>
+    `).join('');
+  }
+
+  function renderHomePage() {
+    renderHomeHighlights();
+    renderHomeGlance();
+    renderHomeStats();
+    renderHomeMediaPreview();
+  }
+
+  renderHomePage();
+  document.addEventListener('lang:changed', renderHomePage);
 </script>
 
 </body>

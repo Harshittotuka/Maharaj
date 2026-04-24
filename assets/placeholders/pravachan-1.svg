@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Pravachan placeholder">
+  <rect width="1200" height="800" fill="#fff7e6"/>
+  <circle cx="600" cy="350" r="160" fill="#f4cd92"/>
+  <rect x="460" y="510" width="280" height="140" rx="70" fill="#e7b56f"/>
+  <rect x="80" y="80" width="1040" height="640" rx="40" fill="none" stroke="#a95f00" stroke-width="10"/>
+  <text x="600" y="700" text-anchor="middle" font-family="Georgia, serif" font-size="52" fill="#8a4d00">Pravachan Placeholder</text>
+</svg>

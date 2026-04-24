@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" role="img" aria-label="Portrait placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#fff8ea"/>
+      <stop offset="1" stop-color="#f1dfbf"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#bg)"/>
+  <circle cx="600" cy="530" r="230" fill="#f4c98b"/>
+  <rect x="320" y="820" width="560" height="520" rx="280" fill="#e7b56f"/>
+  <rect x="120" y="120" width="960" height="1260" rx="46" fill="none" stroke="#a95f00" stroke-width="14"/>
+  <text x="600" y="1320" text-anchor="middle" font-family="Georgia, serif" font-size="56" fill="#7a4200">Sacred Portrait Placeholder</text>
+</svg>
